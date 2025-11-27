@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CV — Abdul Zaheer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/d0748f26d3.js" crossorigin="anonymous"></script>
+
+    <style>
+    /* base reset + typography */
+    *{margin:0;padding:0;font-family:Montserrat, sans-serif;box-sizing:border-box}
+    html,body{height:100%}
+    body{
+        background-color:#080808;
+        background-image:url(2.png);
+        background-repeat:no-repeat;
+        background-position:center;
+        background-size:cover;
+        color:#fff;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* layout container */
+    .container{padding:12px 7%;max-width:1200px;margin:0 auto}
+
+    /* nav */
+    nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .logo{width:140px;max-width:35%}
+    nav ul{display:flex;gap:12px;align-items:center;flex-wrap:wrap;list-style:none;margin-left:auto}
+    nav ul li{list-style:none}
+    nav ul li a{color:#fff;text-decoration:none;font-size:16px;position:relative;padding:6px 4px}
+    nav ul li a::after{content:'';width:0;height:3px;background:#ff004f;position:absolute;left:0;bottom:-6px;transition:0.2s}
+    nav ul li a:hover::after{width:100%}
+
+    /* header */
+    #header{width:100%;min-height:60vh;display:flex;align-items:center}
+    .header-text{margin-top:2%;font-size:18px;max-width:900px}
+    .header-text p{opacity:0.9}
+    .header-text h1{font-size:40px;margin-top:10px;line-height:1.05}
+    span{color:#ff004f}
+
+    .transparent-box{background-color:#111418;border:1px solid #000;padding:18px;border-radius:10px;width:45%;min-width:220px}
+    .transparent-box h3{margin-bottom:8px}
+    .transparent-box p{color:#dfe8ec;font-size:15px;line-height:1.4}
+
+    /* about */
+    #about{padding:28px 0;color:#6E8894}
+    .transparent-box2{
+        width:100%;
+        max-width:1200px;
+        background-color:#111418;border-radius:10px;padding:20px;text-align:center;transition:all .25s ease;
+    }
+    .transparent-box2 p{margin:0;font-size:18px;color:#dfe8ec;line-height:1.5}
+
+    /* cards container */
+    .custom-container{display:flex;justify-content:space-around;flex-wrap:wrap;padding:20px 0;gap:20px}
+    .custom-box{
+        width:45%;
+        min-width:280px;
+        background-color:rgba(0,0,0,0.9);
+        padding:22px;border-radius:10px;margin:0;
+        box-sizing:border-box;transition:transform .25s ease;
+    }
+    .custom-box:hover{transform:translateY(-6px)}
+    h2{border-bottom:2px solid #ff004f;padding-bottom:12px;margin-bottom:12px;font-size:1.5rem}
+    ul{list-style:none;padding:0}
+    li{margin-bottom:10px;font-size:1rem}
+    
+
+    /* project card details */
+    .project-title{font-size:1.2rem;margin-bottom:6px;color:#ffb3c7;font-weight:600}
+    .project-meta{font-size:0.9rem;color:#9aa6b0;margin-bottom:10px}
+    .project-desc{font-size:0.98rem;line-height:1.4;color:#dfe8ec;margin-bottom:8px}
+    .tech-list{margin-top:8px;padding-left:18px}
+    .tech-list li::before{content:'\25AA';color:#ff004f;margin-right:8px;width:auto}
+
+    /* contact */
+    .contact-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:18px 0}
+    .contact-left{flex:1;min-width:220px}
+    .contact-left p{margin-top:10px;font-size:15px;color:#dfe8ec}
+    .contact-left p i{color:#ff004f;margin-right:10px}
+    .social-icons{margin-top:12px;display:flex;gap:10px}
+    .social-icons a{font-size:24px;color:#ababab;display:inline-block;text-decoration:none;transition:transform .2s,color .2s}
+    .social-icons a:hover{color:#ff004f;transform:translateY(-4px)}
+    .cta-large{display:inline-block;padding:14px 22px;font-size:1rem;border-radius:12px;text-decoration:none;background:#ff004f;color:#fff}
+    .cta-large:active{transform:translateY(1px)}
+
+    /* skills / education area */
+    #skills .custom-box{width:48%}
+    @media (max-width:900px){
+        .header-text h1{font-size:32px}
+        .transparent-box{width:60%}
+        .custom-box{width:48%}
+    }
+
+    /* MOBILE FIRST tweaks */
+    @media (max-width:768px){
+        .container{padding:12px 5%}
+        nav{gap:8px}
+        nav ul{flex-direction:column;align-items:flex-end;gap:8px}
+        .logo{max-width:40%}
+        #header{padding-top:12px;min-height:unset}
+        .header-text{margin-top:10px}
+        .header-text h1{font-size:26px}
+        .transparent-box{width:100%;margin-top:12px}
+        .custom-container{flex-direction:column;padding:12px 0}
+        .custom-box{width:100%}
+        .project-title{font-size:1.05rem}
+        .project-desc{font-size:0.98rem}
+        h2{font-size:1.25rem}
+        .contact-row{flex-direction:column;align-items:flex-start}
+        .contact-left{width:100%}
+        .contact-right{width:100%;display:flex;justify-content:flex-start}
+        .cta-large{width:100%;text-align:center;padding:14px}
+        .transparent-box2{padding:16px}
+        #skills .custom-box{width:100%}
+    }
+
+    /* extra small phones */
+    @media (max-width:420px){
+        .container{padding:10px 6%}
+        .header-text h1{font-size:22px}
+        .transparent-box p{font-size:14px}
+        .project-desc{font-size:0.95rem}
+        nav ul li a{font-size:15px;padding:6px}
+        .social-icons a{font-size:22px}
+    }
+
+    /* utility */
+    .muted{color:#9aa6b0;font-size:0.95rem}
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contract">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-text">
+                <p class="muted">Web Developer • ML & Full-Stack Engineer</p>
+                <h1>I, <span>Abdul Zaheer</span><br> B.Tech CSE — Woxsen University</h1>
+
+                <div style="margin-top:14px;">
+                    <div class="transparent-box">
+                        <h3>Welcome to my world!!</h3>
+                        <p>
+                            I'm Abdul Zaheer — a full-stack & machine learning developer building deployable AI systems and production-ready web apps. I combine GPU-accelerated ML, LLM tooling, and MERN deployments to create practical solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--------------about me ---------------->
+    <div id="about">
+        <div class="container">
+            <center><h2 style="color:#ff004f;margin-bottom:12px">About Me</h2></center>
+            <div class="transparent-box2">
+                <p>
+                  B.Tech CSE student at Woxsen University (2022–26) from Hyderabad. Passionate about ML, computer vision, and full-stack engineering — I build end-to-end systems from dataset pipelines and GPU training to React UIs and cloud-ready deployments.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div id="projects" class="container">
+        <h2 style="color:#ff004f;font-size:1.6rem;margin-bottom:12px">Projects</h2>
+
+        <div class="custom-container">
+            <!-- repeated project cards; kept same text as before -->
+            <section class="custom-box">
+                <div class="project-title">NETSCAN — Badminton Net Fault Detection</div>
+                <div class="project-meta">Computer Vision • CUDA • PyTorch • YOLOv5</div>
+                <div class="project-desc">
+                    Real-time detection pipeline for shuttle, racket, player and net interactions. Trained supervised models using labeled frames, optimized training with CUDA (RTX 3050), and integrated inference for near-real-time alerts.
+                </div>
+                <ul class="tech-list">
+                    <li>Dataset collection & annotation (frame-level labels)</li>
+                    <li>YOLOv5-based detection & custom post-processing</li>
+                    <li>GPU-accelerated training with CUDA 12.4</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Call Center QA (OP)</div>
+                <div class="project-meta">LLMs • Speech → Text • Sentiment & Compliance</div>
+                <div class="project-desc">
+                    LLM-powered QA system to analyze call transcripts for sentiment, compliance flags, and agent performance. Produces automated reports and dashboards for operations teams.
+                </div>
+                <ul class="tech-list">
+                    <li>ASR → transcript preprocessing → fine-grained NLP analysis</li>
+                    <li>Rule-based compliance checks + LLM summarization</li>
+                    <li>Dashboard export (CSV / JSON) for managers</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">CLORIZE — AI Image Colorization</div>
+                <div class="project-meta">Deep Learning • Image-to-Image • Streamlit UI</div>
+                <div class="project-desc">
+                    Neural model to colorize grayscale photos with attention to textures and edges. Delivered as a modular pipeline and Streamlit demo for quick testing.
+                </div>
+                <ul class="tech-list">
+                    <li>Custom loss + perceptual metrics</li>
+                    <li>Streamlit front-end for user uploads and previews</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Agentic AI Academic Assistant</div>
+                <div class="project-meta">Tool-using Agent • LLMs • Context Management</div>
+                <div class="project-desc">
+                    An agentic assistant that autonomously handles timetable lookup, course suggestions, and document retrieval by planning, tool calling, and context-aware responses.
+                </div>
+                <ul class="tech-list">
+                    <li>Integrated with internal APIs and calendar tools</li>
+                    <li>Multi-step reasoning with tool orchestration</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">AI Video Voice Replacement (PoC)</div>
+                <div class="project-meta">Streamlit • TTS • Audio Alignment</div>
+                <div class="project-desc">
+                    Proof-of-concept app that replaces a video's audio with AI-generated speech while preserving timing and lip-sync alignment as closely as possible.
+                </div>
+                <ul class="tech-list">
+                    <li>Audio extraction & forced-alignment</li>
+                    <li>Custom TTS pipeline and audio re-muxing</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Handwriting → Font Generator (PoC)</div>
+                <div class="project-meta">Pattern Analysis • Font Synthesis</div>
+                <div class="project-desc">
+                    Pipeline that analyzes handwriting stroke patterns from sample text and synthesizes a personalized font, including controlled human-like variance.
+                </div>
+                <ul class="tech-list">
+                    <li>Stroke extraction, normalization & vectorization</li>
+                    <li>Font generation (TTF/OTF) with variability controls</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Smart FMCG Distribution & Inventory Optimization</div>
+                <div class="project-meta">Forecasting • Time Series • B2B Prototype</div>
+                <div class="project-desc">
+                    Startup prototype that forecasts demand for retailers and railway vendors, optimizes restock schedules, and recommends reorder quantities to minimize stockouts.
+                </div>
+                <ul class="tech-list">
+                    <li>Time-series models + feature engineering</li>
+                    <li>Dashboard-ready outputs for procurement teams</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Stop-Motion Animation — Top-Angle Car Story</div>
+                <div class="project-meta">Creative • ML-assisted asset processing</div>
+                <div class="project-desc">
+                    8–9 second stop-motion sequence crafted from top view with ML-assisted frame cleanup and color correction.
+                </div>
+                <ul class="tech-list">
+                    <li>Frame alignment, stabilization & color grading</li>
+                </ul>
+            </section>
+
+            <!-- MERN / Fullstack cards -->
+            <section class="custom-box">
+                <div class="project-title">MERN Authentication System</div>
+                <div class="project-meta">MongoDB • Express • React • Node • JWT</div>
+                <div class="project-desc">Robust role-based authentication with JWT, protected routes, refresh tokens, and secure password storage.</div>
+                <ul class="tech-list">
+                    <li>Role-based access control & session security</li>
+                    <li>Scalable user schema and middleware patterns</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Task Manager (MERN)</div>
+                <div class="project-meta">CRUD • React • Express API</div>
+                <div class="project-desc">Full-stack task manager featuring CRUD, filtering, offline-friendly UI state management, and a clean REST API.</div>
+                <ul class="tech-list">
+                    <li>React hooks + context</li>
+                    <li>Express routes with validation & pagination</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">E-Commerce Prototype (MERN)</div>
+                <div class="project-meta">Products • Cart • Orders</div>
+                <div class="project-desc">Prototype with product listings, cart logic, checkout flow, and order persistence—built for quick iteration and deployment.</div>
+                <ul class="tech-list">
+                    <li>Stripe-ready order flow</li>
+                    <li>Responsive React UI + server-side validations</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Blog Platform (MERN)</div>
+                <div class="project-meta">Markdown • User Management</div>
+                <div class="project-desc">Scalable blog platform with markdown editor, tagging, and admin moderation tools.</div>
+                <ul class="tech-list">
+                    <li>Sanitized content rendering & role moderation</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">School Blog API (FastAPI)</div>
+                <div class="project-meta">Python • FastAPI • Auth</div>
+                <div class="project-desc">Backend API with token authentication, CRUD endpoints, and modular structure suitable for microservice integration.</div>
+                <ul class="tech-list">
+                    <li>OpenAPI docs & tests</li>
+                </ul>
+            </section>
+
+            <section class="custom-box">
+                <div class="project-title">Containerized Web Projects (Docker)</div>
+                <div class="project-meta">Docker • Deployment</div>
+                <div class="project-desc">Web apps containerized for consistent local/dev/production runs, Dockerfiles and compose patterns included.</div>
+                <ul class="tech-list">
+                    <li>Multi-stage builds, environment separation</li>
+                </ul>
+            </section>
+
+        </div> <!-- end custom-container -->
+    </div> <!-- end projects container -->
+
+    <!--------------education / skills ---------------->
+    <div class="container" id="skills">
+        <div class="custom-container" style="gap:18px;">
+            <section class="custom-box" id="education-box">
+              <h2>Education</h2>
+              <ul>
+                <li>B.Tech — Computer Science Engineering, Woxsen University (2022–26)</li>
+                <li>Intermediate (MPC) — Reqelford International School (2020–22)</li>
+                <li>CBSE — St. Andrews High School</li>
+              </ul>
+            </section>
+
+            <section class="custom-box" id="skills-box">
+              <h2>Skills</h2>
+              <ul>
+                <li><strong>Languages:</strong> Python, JavaScript, Java, C++</li>
+                <li><strong>ML & AI:</strong> PyTorch, TensorFlow (basics), YOLOv5, Scikit-Learn, CUDA 12.4, LLM Tooling</li>
+                <li><strong>Full-Stack:</strong> MERN (MongoDB, Express, React, Node), REST APIs, JWT</li>
+                <li><strong>Backend & Tools:</strong> FastAPI, Streamlit, Docker, GitHub Actions (basics)</li>
+                <li><strong>Databases:</strong> MongoDB, MySQL</li>
+              </ul>
+            </section>
+        </div>
+    </div>
+
+    <!--------------contact me ---------------->
+    <div id="contract" class="container">
+        <div class="contact-row">
+            <div class="contact-left">
+                <h2 style="color:#ff004f">Contact Me</h2>
+                <p><i class="fa-regular fa-paper-plane"></i> abdulzaheerrsha@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +91-9849582487</p>
+                <div class="social-icons">
+                    <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.linkedin.com" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/abdulzaheersha" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-right" style="display:flex;align-items:center;justify-content:flex-end;min-width:220px">
+                <div style="text-align:center;width:100%">
+                    <h3 style="margin-bottom:10px;color:#ffb3c7">Want to reach out?</h3>
+                    <a class="cta-large" href="https://forms.gle/XcTU44sSGRTFtFG17" target="_blank" rel="noopener noreferrer">Contact Me — Open Form</a>
+                    <p class="muted" style="margin-top:10px">Form opens in a new tab</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
